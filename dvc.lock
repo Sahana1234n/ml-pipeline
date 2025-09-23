@@ -69,26 +69,26 @@ stages:
       size: 3989
     params:
       params.yaml:
-        model_training.n_estimators: 25
-        model_training.random_state: 2
+        model_training.n_estimators: 24
+        model_training.random_state: 3
     outs:
     - path: models/model.pkl
       hash: md5
-      md5: 2dbab89708aa92a5181a9c986c422c73
-      size: 977654
+      md5: f2bdf73f6536194050f6e3275354e51a
+      size: 917747
   model_evaluation:
     cmd: python src/model_evaluation.py
     deps:
     - path: models/model.pkl
       hash: md5
-      md5: 2dbab89708aa92a5181a9c986c422c73
-      size: 977654
+      md5: f2bdf73f6536194050f6e3275354e51a
+      size: 917747
     - path: src/model_evaluation.py
       hash: md5
-      md5: 81282be2e207a8a6f979ec157c85dba5
-      size: 3354
+      md5: 601d7fbb528b5c4c4ea27ade29cb662c
+      size: 4208
     outs:
     - path: reports/metrics.json
       hash: md5
-      md5: 30664ca0250edd9c4008a8c65944246a
-      size: 131
+      md5: 973ee0481ac1dc99c361c61cd05ba568
+      size: 145

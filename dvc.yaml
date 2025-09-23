@@ -9,8 +9,8 @@ stages:
     - data/raw
 
   preprocessing:
-    cmd : python src/preprocessing.py
-    deps :
+    cmd: python src/preprocessing.py
+    deps:
     - data/raw
     - src/preprocessing.py
     outs:
@@ -38,9 +38,16 @@ stages:
     - models/model.pkl
 
   model_evaluation:
-    cmd : python src/model_evaluation.py
+    cmd: python src/model_evaluation.py
     deps:
     - models/model.pkl
     - src/model_evaluation.py
     metrics:
     - reports/metrics.json
+params:
+- dvclive/params.yaml
+metrics:
+- dvclive/metrics.json
+plots:
+- dvclive/plots/metrics:
+    x: step
